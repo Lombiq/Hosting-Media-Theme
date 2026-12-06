@@ -106,7 +106,7 @@ public class MediaThemeManager : IMediaThemeManager
         };
     }
 
-    private string GetPath(string shapeType = null) =>
+    private string GetPath(string? shapeType = null) =>
         shapeType == null
             ? _mediaFileStore.Combine(Paths.MediaThemeRootFolder, Paths.MediaThemeTemplatesFolder)
             : _mediaFileStore.Combine(Paths.MediaThemeRootFolder, Paths.MediaThemeTemplatesFolder, shapeType);
