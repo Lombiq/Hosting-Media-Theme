@@ -11,5 +11,5 @@ public class MediaThemeSettingsViewModel
     [BindNever]
     public bool IsMediaThemeActive { get; set; }
 
-    public string BaseThemeId { get; set; }
+    public string? BaseThemeId { get; set; }
 }
