@@ -39,7 +39,7 @@ public class MediaThemeManager : IMediaThemeManager
         _siteThemeService = siteThemeService;
     }
 
-    public async Task UpdateBaseThemeAsync(string baseThemeId)
+    public async Task UpdateBaseThemeAsync(string? baseThemeId)
     {
         ThrowIfBaseThemeIdIsInvalid(baseThemeId);
 
@@ -111,7 +111,7 @@ public class MediaThemeManager : IMediaThemeManager
             ? _mediaFileStore.Combine(Paths.MediaThemeRootFolder, Paths.MediaThemeTemplatesFolder)
             : _mediaFileStore.Combine(Paths.MediaThemeRootFolder, Paths.MediaThemeTemplatesFolder, shapeType);
 
-    private static void ThrowIfBaseThemeIdIsInvalid(string baseThemeId)
+    private static void ThrowIfBaseThemeIdIsInvalid(string? baseThemeId)
     {
         if (baseThemeId == FeatureNames.MediaTheme)
         {

@@ -13,7 +13,7 @@ public interface IMediaThemeManager
     /// Sets the given theme as a base theme dynamically.
     /// </summary>
     /// <param name="baseThemeId">ID of the base theme extension.</param>
-    Task UpdateBaseThemeAsync(string baseThemeId);
+    Task UpdateBaseThemeAsync(string? baseThemeId);
 
     /// <summary>
     /// Returns the available theme names and IDs to select as a base theme.
