@@ -22,6 +22,7 @@ public static class TestCaseUITestContextExtensions
         await context.ExecuteMediaThemeSampleRecipeDirectlyAsync();
         await context.GoToMediaThemeTestContentPageAsync();
         var mediaOptions = await context.GetTenantOptionsAsync<MediaOptions>();
+        mediaOptions.ShouldNotBeNull();
 
         // Instead of going to the page directly (which will fail) we'll check the response status code directly.
         var templatesPageUri = context.GetAbsoluteUri(
