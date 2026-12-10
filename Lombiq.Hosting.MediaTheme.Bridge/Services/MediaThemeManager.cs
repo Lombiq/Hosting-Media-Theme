@@ -77,7 +77,7 @@ public class MediaThemeManager : IMediaThemeManager
             .Select(feature => (feature.Id, feature.Name));
     }
 
-    public async Task<MediaTemplate> GetMediaTemplateByShapeTypeAsync(string shapeType)
+    public async Task<MediaTemplate?> GetMediaTemplateByShapeTypeAsync(string shapeType)
     {
         var templatePath = GetPath(shapeType + LiquidExtension);
 

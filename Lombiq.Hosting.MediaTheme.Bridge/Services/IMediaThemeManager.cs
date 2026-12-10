@@ -24,5 +24,5 @@ public interface IMediaThemeManager
     /// <summary>
     /// Returns a shape template content placed in the Media Library. Returns null if it doesn't exists.
     /// </summary>
-    Task<MediaTemplate> GetMediaTemplateByShapeTypeAsync(string shapeType);
+    Task<MediaTemplate?> GetMediaTemplateByShapeTypeAsync(string shapeType);
 }
