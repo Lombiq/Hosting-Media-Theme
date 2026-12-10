@@ -26,7 +26,7 @@ public class MediaThemeCachingService : IMediaThemeCachingService
     public async Task<MediaTemplate> GetMemoryCachedMediaTemplateAsync(string shapeType)
     {
         var cacheKey = $"{MediaThemeMemoryCacheKeyPrefix}:{shapeType}";
-        if (_memoryCache.TryGetValue(cacheKey, out MediaTemplate cachedMediaTemplate))
+        if (_memoryCache.TryGetValue<MediaTemplate>(cacheKey, out var cachedMediaTemplate) && cachedMediaTemplate != null)
         {
             return cachedMediaTemplate;
         }
