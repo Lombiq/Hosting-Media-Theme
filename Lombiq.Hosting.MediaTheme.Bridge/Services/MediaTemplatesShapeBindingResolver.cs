@@ -39,7 +39,7 @@ public class MediaTemplatesShapeBindingResolver : IShapeBindingResolver
     /// using the media library content directly or from cache. Otherwise, it will return null, so the default shape binding will be used. Which means
     /// shapes will be loaded in the regular way.
     /// </summary>
-    public async Task<ShapeBinding> GetShapeBindingAsync(string shapeType) =>
+    public async Task<ShapeBinding?> GetShapeBindingAsync(string shapeType) =>
         !AdminAttribute.IsApplied(_hca.HttpContext) &&
         (await _siteThemeService.GetSiteThemeAsync())?.Id == FeatureNames.MediaTheme &&
         await _mediaThemeCachingService.GetMemoryCachedMediaTemplateAsync(shapeType) is { } mediaTemplate

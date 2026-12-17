@@ -37,7 +37,7 @@ internal sealed class MediaThemeAssetUrlRewritingMiddleware
 
         var assetRelativePath = context.Request.Path.Value?.Replace(
             Routes.MediaThemeAssets,
-            string.Empty);
+            string.Empty) ?? string.Empty;
 
         await GenerateMediaThemeAssetUrlAsync(context, mediaFileStore, siteThemeService, shellSettings, assetRelativePath);
 
