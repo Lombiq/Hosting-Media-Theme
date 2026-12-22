@@ -10,6 +10,7 @@ using OrchardCore.Media;
 using OrchardCore.Mvc;
 using OrchardCore.Themes.Services;
 using System;
+using System.Net.Http;
 
 namespace Lombiq.Hosting.MediaTheme.Bridge.Services;
 
@@ -55,7 +56,7 @@ internal sealed class FileVersionProviderDecorator : IFileVersionProvider
 
         // If the Media Theme is not the current site theme, we need to rewrite the path to use the current site theme wwwroot
         // folder.
-        var siteThemeService = _hca.HttpContext?.RequestServices.GetRequiredService<ISiteThemeService>();
+        var siteThemeService = _hca.GetService<ISiteThemeService>();
         if (siteThemeService?.GetSiteThemeAsync().GetAwaiter().GetResult().Id is { } mediaThemeId &&
             mediaThemeId != FeatureNames.MediaTheme)
         {
