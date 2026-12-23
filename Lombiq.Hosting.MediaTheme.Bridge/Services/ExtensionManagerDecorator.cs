@@ -92,6 +92,6 @@ public sealed class ExtensionManagerDecorator : IExtensionManager
         _decorated.LoadFeaturesAsync(featureIdsToLoad.AsEnumerable());
 
     // It is retrieved from cache, so using GetResult is not an issue.
-    private string GetBaseThemeId() =>
+    private string? GetBaseThemeId() =>
         _mediaThemeStateStore.GetMediaThemeStateAsync().GetAwaiter().GetResult()?.BaseThemeId;
 }

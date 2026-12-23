@@ -13,7 +13,7 @@ public interface IMediaThemeCachingService
     /// and returns <see langword="null"/>.
     /// </summary>
     /// <param name="shapeType">The searched shape type.</param>
-    Task<MediaTemplate> GetMemoryCachedMediaTemplateAsync(string shapeType);
+    Task<MediaTemplate?> GetMemoryCachedMediaTemplateAsync(string shapeType);
 
     /// <summary>
     /// Deletes all Media Theme templates from the cache.

@@ -17,11 +17,12 @@ public static class TestCaseUITestContextExtensions
         "Security",
         "CA5400:HttpClient may be created without enabling CheckCertificateRevocationList",
         Justification = "It's only disabled for local testing.")]
-    public static async Task TestMediaThemeTemplatePageAsync(this UITestContext context, string tenantPrefix = null)
+    public static async Task TestMediaThemeTemplatePageAsync(this UITestContext context, string? tenantPrefix = null)
     {
         await context.ExecuteMediaThemeSampleRecipeDirectlyAsync();
         await context.GoToMediaThemeTestContentPageAsync();
         var mediaOptions = await context.GetTenantOptionsAsync<MediaOptions>();
+        mediaOptions.ShouldNotBeNull();
 
         // Instead of going to the page directly (which will fail) we'll check the response status code directly.
         var templatesPageUri = context.GetAbsoluteUri(

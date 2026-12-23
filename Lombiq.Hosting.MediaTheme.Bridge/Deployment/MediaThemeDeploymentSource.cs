@@ -19,7 +19,7 @@ public class MediaThemeDeploymentSource : DeploymentSourceBase<MediaThemeDeploym
     {
         var mediaThemeState = await _mediaThemeStateStore.GetMediaThemeStateAsync();
 
-        result.Steps.Add(new JsonObject(new Dictionary<string, JsonNode>
+        result.Steps.Add(new JsonObject(new Dictionary<string, JsonNode?>
         {
             ["name"] = RecipeStepIds.MediaTheme,
             [nameof(MediaThemeDeploymentStep.ClearMediaThemeFolder)] = step.ClearMediaThemeFolder,
