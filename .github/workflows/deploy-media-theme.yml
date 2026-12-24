@@ -49,7 +49,7 @@ jobs:
           token: ${{ secrets.CHECKOUT_TOKEN }}
 
       - name: Deploy Media Theme
-        uses: Lombiq/Hosting-Media-Theme/.github/actions/deploy-media-theme@af60640f245d2b3c17f1b8ddaf2f1642466308f5 # dev
+        uses: Lombiq/Hosting-Media-Theme/.github/actions/deploy-media-theme@cd5f3a345b523853c550d583e05e5242644e7002 # dev
         env:
           URL: ${{ secrets.URL }}
           CLIENT_NAME: ${{ secrets.CLIENT_NAME }}
