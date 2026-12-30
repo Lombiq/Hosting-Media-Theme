@@ -2,7 +2,7 @@
 
 public class MediaTemplate
 {
-    public string TemplatePath { get; set; }
-    public string ShapeType { get; set; }
-    public string Content { get; set; }
+    public required string TemplatePath { get; set; }
+    public required string ShapeType { get; set; }
+    public required string Content { get; set; }
 }

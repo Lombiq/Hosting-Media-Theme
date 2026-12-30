@@ -39,7 +39,7 @@ public class MediaThemeManager : IMediaThemeManager
         _siteThemeService = siteThemeService;
     }
 
-    public async Task UpdateBaseThemeAsync(string baseThemeId)
+    public async Task UpdateBaseThemeAsync(string? baseThemeId)
     {
         ThrowIfBaseThemeIdIsInvalid(baseThemeId);
 
@@ -77,7 +77,7 @@ public class MediaThemeManager : IMediaThemeManager
             .Select(feature => (feature.Id, feature.Name));
     }
 
-    public async Task<MediaTemplate> GetMediaTemplateByShapeTypeAsync(string shapeType)
+    public async Task<MediaTemplate?> GetMediaTemplateByShapeTypeAsync(string shapeType)
     {
         var templatePath = GetPath(shapeType + LiquidExtension);
 
@@ -106,12 +106,12 @@ public class MediaThemeManager : IMediaThemeManager
         };
     }
 
-    private string GetPath(string shapeType = null) =>
+    private string GetPath(string? shapeType = null) =>
         shapeType == null
             ? _mediaFileStore.Combine(Paths.MediaThemeRootFolder, Paths.MediaThemeTemplatesFolder)
             : _mediaFileStore.Combine(Paths.MediaThemeRootFolder, Paths.MediaThemeTemplatesFolder, shapeType);
 
-    private static void ThrowIfBaseThemeIdIsInvalid(string baseThemeId)
+    private static void ThrowIfBaseThemeIdIsInvalid(string? baseThemeId)
     {
         if (baseThemeId == FeatureNames.MediaTheme)
         {

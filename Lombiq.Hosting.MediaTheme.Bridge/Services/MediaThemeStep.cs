@@ -28,7 +28,7 @@ public sealed class MediaThemeStep : NamedRecipeStepHandler
 
     protected override async Task HandleAsync(RecipeExecutionContext context)
     {
-        var model = context.Step.Deserialize<MediaThemeStepModel>();
+        if (context.Step.Deserialize<MediaThemeStepModel>() is not { } model) return;
 
         await _mediaThemeManager.UpdateBaseThemeAsync(model.BaseThemeId);
 

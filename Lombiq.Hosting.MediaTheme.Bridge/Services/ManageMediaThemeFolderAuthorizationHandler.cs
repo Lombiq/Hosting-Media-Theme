@@ -5,7 +5,7 @@ using OrchardCore.Security;
 using System;
 using System.Threading.Tasks;
 using static Lombiq.Hosting.MediaTheme.Bridge.Permissions.MediaThemeDeploymentPermissions;
-using MediaPermissions = OrchardCore.Media.Permissions;
+using MediaPermissions = OrchardCore.Media.MediaPermissions;
 
 namespace Lombiq.Hosting.MediaTheme.Bridge.Services;
 
@@ -26,9 +26,8 @@ public class ManageMediaThemeFolderAuthorizationHandler : AuthorizationHandler<P
             return;
         }
 
-        var authorizationService = _serviceProvider.GetService<IAuthorizationService>();
-
-        if (!await authorizationService.AuthorizeAsync(context.User, ManageMediaTheme))
+        if (_serviceProvider.GetService<IAuthorizationService>() is { } authorizationService &&
+            !await authorizationService.AuthorizeAsync(context.User, ManageMediaTheme))
         {
             context.Fail();
         }

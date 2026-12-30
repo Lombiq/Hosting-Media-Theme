@@ -13,7 +13,7 @@ public interface IMediaThemeManager
     /// Sets the given theme as a base theme dynamically.
     /// </summary>
     /// <param name="baseThemeId">ID of the base theme extension.</param>
-    Task UpdateBaseThemeAsync(string baseThemeId);
+    Task UpdateBaseThemeAsync(string? baseThemeId);
 
     /// <summary>
     /// Returns the available theme names and IDs to select as a base theme.
@@ -24,5 +24,5 @@ public interface IMediaThemeManager
     /// <summary>
     /// Returns a shape template content placed in the Media Library. Returns null if it doesn't exists.
     /// </summary>
-    Task<MediaTemplate> GetMediaTemplateByShapeTypeAsync(string shapeType);
+    Task<MediaTemplate?> GetMediaTemplateByShapeTypeAsync(string shapeType);
 }
